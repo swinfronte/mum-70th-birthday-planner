@@ -36,7 +36,7 @@ button,summary,.btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="simple">
 
 <style>
 #shared{background:var(--goldink);color:#fff;padding-block:14px}
@@ -49,8 +49,8 @@ header .sub{font-size:19px;font-weight:600;color:var(--goldink);margin-top:6px}
 header .facts{color:var(--soft);margin-top:8px;font-size:15px}
 </style>
 <div id="shared" hidden><div class="wrap">
-  <p><strong>You're viewing a shared budget.</strong> Your own budget is safe. Changes you make here aren't saved unless you choose to use this one.</p>
-  <button class="btn" id="adopt" type="button">Use this as my budget</button><button class="btn" id="leave" type="button">Go to my own budget</button>
+  <p><strong>Someone shared this budget with you.</strong> You can change it without affecting theirs.</p>
+  <button class="btn" id="adopt" type="button">Keep this one</button><button class="btn" id="leave" type="button">See my own</button>
 </div></div>
 <header>
   <svg viewBox="0 0 800 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
@@ -75,7 +75,7 @@ header .facts{color:var(--soft);margin-top:8px;font-size:15px}
   <div class="wrap">
     <h1>Mum's 70th Birthday</h1>
     <p class="sub">Family Budget Planner</p>
-    <p class="facts">Planning a beautiful celebration together.<br>London, United Kingdom. Elegant white theme, 4pm to 1am.</p>
+    <p class="facts">Planning a beautiful celebration together.</p>
   </div>
 </header>
 
@@ -89,6 +89,12 @@ header .facts{color:var(--soft);margin-top:8px;font-size:15px}
 #var{border-radius:8px;padding:4px 8px!important;margin-left:-8px;border:0!important}
 .good{background:var(--goodbg)}.good b,.good span{color:var(--good)!important}.bad{background:var(--badbg)}.bad b,.bad span{color:var(--bad)!important}
 @media(min-width:700px){#bar .wrap{grid-template-columns:repeat(4,1fr);align-items:end}#bar .s{border:0}#bar .s b{font-size:22px}}
+#basic .row{grid-template-columns:minmax(0,1fr) auto}#basic b{text-align:right}
+body.simple #bar .s:not(#var){display:none}body.simple #var{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;justify-content:center;margin-top:4px}body.simple #var span{font-size:15px;order:2}body.simple #var b{font-size:17px}
+body.simple section{padding-block:22px}body.simple h2{margin-bottom:12px}
+body.simple .pre{grid-template-columns:repeat(3,1fr)}body.simple .pre label{padding:12px 10px}body.simple .pre strong{font-size:16px}body.simple .pre label::after{top:auto!important;bottom:6px;right:8px!important}body.simple .pre label{padding-bottom:28px}
+body.simple:not(.own) .pre label:last-child{display:none}body.simple.own .pre{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){body.simple #bar .wrap{grid-template-columns:repeat(3,1fr);align-items:center}body.simple #var{grid-column:auto}body.simple.own .pre{grid-template-columns:repeat(4,1fr)}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-block:16px}
 .trio div{font-size:14px;line-height:1.35;color:var(--soft)}.trio b{display:block;color:var(--ink);font-size:19px}
 </style>
@@ -99,12 +105,6 @@ header .facts{color:var(--soft);margin-top:8px;font-size:15px}
   <div class="s" id="var"><span data-o="varLabel"></span><b class="num" data-o="variance"></b></div>
 </div></div>
 <div class="wrap">
-  <div class="trio">
-    <div><b class="num" data-o="deposit"></b>Refundable deposits</div>
-    <div><b class="num" data-o="cash"></b>Cash needed before the event</div>
-    <div><b class="num" data-o="perGuest"></b>Cost per guest</div>
-  </div>
-  <p class="note" style="margin:0 0 8px">The total is money spent for good. Cash needed also includes deposits, which come back after the event.</p>
   <p class="warn" id="gaps" hidden></p>
 </div>
 
@@ -136,17 +136,33 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;margin-bot
 .pre strong{font-size:18px}
 </style>
 <section class="alt"><div class="wrap">
-  <h2 id="hv">Choose a venue</h2><p class="lead">Switch at any time. Each venue keeps its own figures.</p>
+  <h2 id="hv">Where?</h2>
   <div class="opts" role="radiogroup" aria-labelledby="hv" id="venues"></div>
 </div></section>
 <section><div class="wrap trioin">
-  <div class="big"><label for="guests">Number of guests</label><div class="step"><button type="button" data-step="-10" aria-label="10 fewer guests">−</button><div class="box"><input id="guests" data-p="guests" inputmode="numeric" autocomplete="off"></div><button type="button" data-step="10" aria-label="10 more guests">+</button></div><span class="err" role="alert"></span></div>
-  <fieldset><legend>Siblings contributing</legend><div class="seg" id="sibs"></div></fieldset>
-  <div class="big"><label for="budget">Target family budget</label><div class="box"><i>£</i><input id="budget" data-p="budget" inputmode="decimal" autocomplete="off"></div><span class="err" role="alert"></span></div>
+  <div class="big"><label for="guests">How many guests?</label><div class="step"><button type="button" data-step="-10" aria-label="10 fewer guests">−</button><div class="box"><input id="guests" data-p="guests" inputmode="numeric" autocomplete="off"></div><button type="button" data-step="10" aria-label="10 more guests">+</button></div><span class="err" role="alert"></span></div>
+  <fieldset><legend>How many of us are paying?</legend><div class="seg" id="sibs"></div></fieldset>
 </div></section>
 <section class="alt"><div class="wrap">
-  <h2 id="hp">Pick a starting budget</h2><p class="lead">These are planning estimates, not supplier quotes. Choosing one keeps your venue, guests, siblings and family budget.</p>
+  <h2 id="hp">What sort of party?</h2>
   <div class="pre" role="radiogroup" aria-labelledby="hp" id="presets"></div>
+</div></section>
+<section><div class="wrap">
+  <h2>What it pays for</h2>
+  <div class="rows" id="basic"></div>
+  <p class="note">Most of these are estimates for now.</p>
+  <a style="margin-top:18px" class="btn main" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Share My Budget on WhatsApp</a>
+  <button class="btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="more" style="width:100%;margin-top:10px">Change individual costs</button>
+</div></section>
+<div id="more" hidden>
+<section class="alt"><div class="wrap">
+  <div class="big"><label for="budget">Target family budget</label><div class="box"><i>£</i><input id="budget" data-p="budget" inputmode="decimal" autocomplete="off"></div><span class="err" role="alert"></span></div>
+  <div class="trio">
+    <div><b class="num" data-o="deposit"></b>Refundable deposits</div>
+    <div><b class="num" data-o="cash"></b>Cash needed before the event</div>
+    <div><b class="num" data-o="perGuest"></b>Cost per guest</div>
+  </div>
+  <p class="note" style="margin:0 0 8px">The total is money spent for good. Cash needed also includes deposits, which come back after the event.</p>
   <p class="note" id="preNote" role="status"></p>
 </div></section>
 
@@ -227,8 +243,7 @@ details .rows{border:0;padding-left:12px;border-left:3px solid var(--champ)}
 @media print{body>*:not(#paper){display:none!important}#paper{display:block;padding:10mm;font-size:12pt}#paper h1{font-size:26pt;margin-bottom:4mm}#paper table{width:100%;border-collapse:collapse;margin-bottom:6mm}#paper td{border-bottom:1px solid #ccc;padding:2mm 0}#paper td+td{text-align:right}}
 </style>
 <section class="alt" id="share"><div class="wrap">
-  <h2>Share with the family</h2><p class="lead">Your link opens this exact budget for whoever taps it. It never changes theirs.</p>
-  <a class="btn main" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Share My Budget on WhatsApp</a>
+  <h2>Copy, print or start again</h2>
   <div class="acts"><button class="btn" id="copy" type="button">Copy Budget Summary</button><button class="btn" id="copyl" type="button">Copy Budget Link</button><button class="btn" id="print" type="button">Print summary</button></div>
   <textarea id="manual" readonly hidden aria-label="Text to copy"></textarea>
   <div style="margin-top:24px"><label for="paste"><strong>Been sent a budget link?</strong> Paste it here to view it.</label><form class="open" id="openf"><input id="paste" autocomplete="off"><button class="btn">View</button></form></div>
@@ -237,6 +252,7 @@ details .rows{border:0;padding-left:12px;border-left:3px solid var(--champ)}
   <div class="acts"><button class="btn" id="reset" type="button">Reset to default budget</button><button class="btn" id="clear" type="button">Clear saved settings</button></div>
   <p class="note">No login, and nothing about you is collected. Your figures stay on this device and travel only inside links you choose to share.</p>
 </div></section>
+</div>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
 <div id="paper"></div>
 
@@ -350,7 +366,7 @@ const status=(key,isNull)=>isNull?'unconfirmed':S.status[key]||(key.startsWith('
 function build(){
  $('venues').innerHTML=Object.keys(VEN).map(k=>`<label><input type="radio" name="venue" value="${k}"${S.venue===k?' checked':''}><strong data-o="n-${k}"></strong><b class="num" data-o="v-${k}"></b><small data-o="d-${k}"></small></label>`).join('');
  $('sibs').innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="sib" value="${n}"${S.siblings===n?' checked':''} aria-label="${n} contributing">${n}</label>`).join('');
- $('presets').innerHTML=[...PRE,'custom'].map(p=>`<label><input type="radio" name="preset" value="${p}"><strong>${p[0].toUpperCase()+p.slice(1)}</strong><small>${{economy:'Lots of family help',balanced:'A mix of both',premium:'Mostly hired in',custom:'Your own figures'}[p]}</small></label>`).join('');
+ $('presets').innerHTML=[...PRE,'custom'].map(p=>`<label><input type="radio" name="preset" value="${p}"><strong>${p[0].toUpperCase()+p.slice(1)}</strong><small>${{economy:'We do most of it',balanced:'Some paid help',premium:'Mostly paid help',custom:'Changed by you'}[p]}</small></label>`).join('');
  const k=S.venue,F=VF[k];
  $('vcTitle').textContent=k==='custom'?'Your venue costs':VEN[k]+' costs';
  $('vcost').innerHTML=(k==='garden'?'<p class="lead">Figures as communicated to the family. Holds about 200 people, though seated banquet capacity is still to be confirmed. Available until 1am. Bar access is included, drinks are not assumed to be.</p>'
@@ -394,9 +410,14 @@ function sync(){
  $('var').className='s '+(c.variance<0?'bad':'good');
  $('totLabel').textContent=c.missing.length?'Known total so far':'Total celebration cost';
  $('gaps').hidden=!c.missing.length;
- $('gaps').textContent=(S.venue==='marriott'?MNOTE+' ':'')+'Not in these figures yet: '+c.missing.join(', ').toLowerCase()+'.';
+ const simple=$('more').hidden;document.body.classList.toggle('own',S.preset==='custom');
+ $('gaps').textContent=simple?(S.venue==='marriott'?'We don\'t know all of the Marriott\'s charges yet, so the real cost could be higher.':'Some venue costs are missing, so the real cost could be higher. Tap "Change individual costs" to add them.'):(S.venue==='marriott'?MNOTE+' ':'')+'Not in these figures yet: '+c.missing.join(', ').toLowerCase()+'.';
  $('preNote').textContent=S.preset==='custom'?`Customised. Started from ${S.base[0].toUpperCase()+S.base.slice(1)}, then changed by you.`:'Change any cost below and this becomes your own custom budget.';
  $('rates').innerHTML=[4,5,7.5,10,15,20,25,30].map(r=>`<button type="button" data-rate="${r}" aria-pressed="${S.items.food===r}"><b class="num">${gbp(P(r))} each</b><small class="num">${gbp(mul(S.guests,r))} in total</small></button>`).join('');
+ // Simple list: only what has money against it
+ $('basic').innerHTML=[['Venue',c.venue],['Food and drink',c.cat.catering],['Decorations',c.cat.decor],['Music and hosting',c.cat.ent],['Cake',P(S.items.cake)],['Photos and video',c.cat.photo],['Helpers, cleaning and transport',c.cat.staffing],['Other',c.cat.other-P(S.items.cake)],['Just-in-case money',c.cat.cont]]
+  .filter(([l,v])=>v||l==='Venue').map(([l,v])=>`<div class="row"><span>${l}</span><b class="num">${gbp(v)}${l==='Venue'&&c.venueGap?'+':''}</b></div>`).join('')
+  +`<div class="row sum"><span>Total</span><b class="num">${gbp(c.total)}${c.missing.length?'+':''}</b></div>`+(c.deposit?`<div class="row"><span>Venue deposit<small>On top, but we get it back afterwards</small></span><b class="num">${gbp(c.deposit)}</b></div>`:'');
  // Breakdown
  const open=$$('#chart details').filter(d=>d.open).map(d=>d.dataset.c),mx=Math.max(1,...Object.values(c.cat));
  const parts=k=>k==='venue'?c.ls.map(l=>[l.label,l.total]):Object.keys(ITEMS).filter(i=>ITEMS[i][1]===k).map(i=>[i==='food'?'Food':ITEMS[i][0],i==='food'?c.food:P(S.items[i])]).concat(k==='other'?S.extras.map(e=>[e.name||'Unnamed expense',P(e.amt)]):[]);
@@ -414,7 +435,7 @@ function sync(){
   ['Total celebration cost',gbp(A.total)+pl(A),gbp(B.total)+pl(B),1],['Refundable deposits',A.depNull?u:gbp(A.deposit),B.depNull?u:gbp(B.deposit)],['Total cash required',gbp(A.cash)+pl(A),gbp(B.cash)+pl(B)],
   ['Each sibling pays',gbp(A.each)+pl(A),gbp(B.each)+pl(B),1],['Against the budget',ov(A),ov(B)]].map(r=>`<tr${r[3]?' class="tot"':''}><th scope="row">${r[0]}</th><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')+'</tbody>';
  $('contrib').innerHTML='<thead><tr><th>Siblings contributing</th><th>Each pays</th><th>Each pays up front</th></tr></thead><tbody>'+[5,4,3,2,1].map(n=>`<tr${n===S.siblings?' class="on tot"':''}><th scope="row">${n}${n===S.siblings?' (selected)':''}</th><td class="num">${gbp(c.total/n)}</td><td class="num">${gbp(c.cash/n)}</td></tr>`).join('')+'</tbody>';
- $('wa').href='https://wa.me/?text='+encodeURIComponent(summary());
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(brief());
  $('shared').hidden=!shared;
  save();
 }
@@ -435,6 +456,8 @@ function facts(){
  .concat(m?[['Still unconfirmed, not included',c.missing.join(', ')]]:[]);
 }
 const summary=()=>"*Mum's 70th Birthday: my budget*\n\n"+facts().map(([a,b])=>/^(Known total|Total celeb|Each sibling)/.test(a)?`*${a}: ${b}*`:`${a}: ${b}`).join('\n')+'\n\nOpen this budget: '+link();
+// Short message for WhatsApp. The full version is under Copy Budget Summary.
+const brief=()=>{const c=calc(S),m=c.missing.length;return`*Mum's 70th: my budget*\n\n${vname()}, ${S.guests} guests\n*Total: ${gbp(c.total)}*\n*Each of us pays: ${gbp(c.each)}* (${S.siblings} paying)\n`+(c.deposit?`Plus a ${gbp(c.deposit)} deposit we get back\n`:'')+(m?'Some venue costs are not known yet\n':'')+`\nSee it or change it: ${link()}`};
 async function copy(t,msg){
  $('manual').hidden=true;
  try{await navigator.clipboard.writeText(t);toast(msg)}
@@ -500,8 +523,9 @@ $('copy').onclick=()=>copy(summary(),'Budget summary copied.');
 $('copyl').onclick=()=>copy(link(),'Budget link copied.');
 $('wa').onclick=e=>{ // Phone share sheet where the browser has one, otherwise the WhatsApp link
  if(framed||!navigator.share||!matchMedia('(pointer:coarse)').matches)return;
- e.preventDefault();navigator.share({text:summary()}).catch(x=>{if(x.name!=='AbortError')location.href=$('wa').href});
+ e.preventDefault();navigator.share({text:brief()}).catch(x=>{if(x.name!=='AbortError')location.href=$('wa').href});
 };
+$('moreBtn').onclick=()=>{const h=$('more').hidden;$('more').hidden=!h;document.body.classList.toggle('simple',!h);$('moreBtn').textContent=h?'Hide individual costs':'Change individual costs';$('moreBtn').setAttribute('aria-expanded',h);sync()};
 if(framed)$('print').hidden=true;
 $('print').onclick=()=>print();
 addEventListener('beforeprint',()=>{const c=calc(S),tr=a=>'<table>'+a.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')+'</table>';
