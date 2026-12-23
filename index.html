@@ -126,13 +126,14 @@ label:has(input[type=radio]:focus-visible){outline:3px solid var(--gold);outline
 <section class="alt"><div class="wrap">
   <h2 id="hv">Where?</h2>
   <div class="opts" role="radiogroup" aria-labelledby="hv">
-    <label><input type="radio" name="venue" value="garden"><strong>The Garden of Lewisham</strong><b class="num" data-o="p-garden"></b><small>plus £400 deposit we get back</small></label>
-    <label><input type="radio" name="venue" value="marriott"><strong>Marriott Hotel</strong><b class="num" data-o="p-marriott"></b><small>Some charges not known yet</small></label>
+    <label><input type="radio" name="venue" value="garden"><strong>The Garden of Lewisham</strong><b class="num" data-o="p-garden"></b><small data-o="d-garden"></small></label>
+    <label><input type="radio" name="venue" value="marriott"><strong>Marriott Hotel</strong><b class="num" data-o="p-marriott"></b><small data-o="d-marriott"></small></label>
     <label><input type="radio" name="venue" value="other"><strong>Another venue</strong><b class="num" data-o="p-other"></b><small>Type in your own</small></label>
   </div>
   <div id="own">
     <div class="row" id="vnrow"><label for="vname">Venue name</label><input class="name" id="vname" maxlength="60" autocomplete="off"></div>
     <div class="row"><label for="vcost">Venue cost<small>Change it if you get a different price</small></label><div class="box"><i>£</i><input id="vcost" data-p="cost" inputmode="decimal" placeholder="0" autocomplete="off"></div><span class="err" role="alert"></span></div>
+    <div class="row"><label for="vdep">Deposit<small>We get this back, so it's not in the total</small></label><div class="box"><i>£</i><input id="vdep" data-p="deposit" inputmode="decimal" placeholder="Not known" autocomplete="off"></div><span class="err" role="alert"></span></div>
   </div>
   <p class="warn" id="mnote" hidden>We don't know all of the Marriott's charges yet, so the real cost could be higher.</p>
 </div></section>
@@ -158,7 +159,7 @@ label:has(input[type=radio]:focus-visible){outline:3px solid var(--gold);outline
   <div class="sum"><span data-o="vlabel"></span><b class="num" data-o="venue"></b></div>
   <div class="sum final"><span>Final total</span><b class="num" data-o="total"></b></div>
   <div class="sum final"><span>Each of us pays</span><b class="num" data-o="each"></b></div>
-  <p class="note" id="dep">Plus a £400 venue deposit (<span data-o="depEach"></span> each), which we get back afterwards.</p>
+  <p class="note" id="dep">Plus a <span data-o="dep"></span> venue deposit (<span data-o="depEach"></span> each), which we get back afterwards.</p>
   <a class="btn main" id="wa" style="margin-top:16px" target="_blank" rel="noopener" href="https://wa.me/">Share My Budget on WhatsApp</a>
   <button class="btn" id="reset" type="button" style="width:100%;margin-top:10px">Start again</button>
 </div></section>
@@ -169,7 +170,7 @@ label:has(input[type=radio]:focus-visible){outline:3px solid var(--gold);outline
 /* ===== Figures to edit ===== */
 const HOSTED_URL=''; // Only used when hosted inside a Claude page
 const KEY='mum70.simple.v1', BUDGET=3000, MAX=1e6;
-const VENUES={garden:{name:'The Garden of Lewisham',cost:1555,deposit:400},marriott:{name:'Marriott Hotel',cost:4000,deposit:0}};
+const VENUES={garden:{name:'The Garden of Lewisham',cost:1555,deposit:400},marriott:{name:'Marriott Hotel',cost:4000,deposit:null}};
 const MAIN={food:'Food and drink',decor:'Decorations',music:'Music and hosting'};
 // Rough guesses. Food and drink = perGuest x guests + fixed.
 const PRESETS={
@@ -183,15 +184,17 @@ const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), ok=n=>typeof n==='nu
 let seq=0, S, shared=false, undo=null, tt;
 const line=(name,amt)=>({id:'x'+ ++seq,name,amt});
 const std=()=>({garden:VENUES.garden.cost,marriott:VENUES.marriott.cost,other:null});
-const fresh=()=>({venue:'garden',name:'',costs:std(),guests:200,siblings:5,preset:'own',food:null,decor:null,music:null,more:[],mine:null});
+const stdDep=()=>({garden:VENUES.garden.deposit,marriott:VENUES.marriott.deposit,other:null});
+const fresh=()=>({venue:'garden',name:'',costs:std(),deps:stdDep(),guests:200,siblings:5,preset:'own',food:null,decor:null,music:null,more:[],mine:null});
 function fill(s,p){const d=PRESETS[p];s.preset=p;s.food=r2(d.perGuest*s.guests+d.fixed);s.decor=d.decor;s.music=d.music;s.more=d.more.map(m=>line(...m))}
-const pack=s=>({v:s.venue,n:s.name,c:s.costs.other,q:[s.costs.garden,s.costs.marriott],g:s.guests,s:s.siblings,p:s.preset,f:s.food,d:s.decor,m:s.music,x:s.more.map(e=>[e.name,e.amt])});
+const pack=s=>({v:s.venue,n:s.name,c:s.costs.other,q:[s.costs.garden,s.costs.marriott],r:[s.deps.garden,s.deps.marriott,s.deps.other],g:s.guests,s:s.siblings,p:s.preset,f:s.food,d:s.decor,m:s.music,x:s.more.map(e=>[e.name,e.amt])});
 function unpack(o){ // Accepts only known fields and valid numbers
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
  const s=fresh(),num=v=>ok(v)?r2(v):null;
  if(o.v==='other'||own(VENUES,o.v))s.venue=o.v;
  s.name=String(o.n??'').slice(0,60);s.costs.other=num(o.c);
  ['garden','marriott'].forEach((k,i)=>{const n=num(o.q?.[i]);if(n!=null)s.costs[k]=n});
+ ['garden','marriott','other'].forEach((k,i)=>{const n=num(o.r?.[i]);if(n!=null)s.deps[k]=n});
  if(Number.isInteger(o.g)&&o.g>=1&&o.g<=5000)s.guests=o.g;
  if([1,2,3,4,5].includes(o.s))s.siblings=o.s;
  if(own(PRESETS,o.p))s.preset=o.p;
@@ -209,6 +212,7 @@ function fromOld(o){
  const g={rate:140,hours:9,krate:50,khours:5,late:45,extra:0,...(o.garden||{})},m={hire:4000,...(o.marriott||{})},c=o.custom||{},sum=(q,f)=>f.reduce((a,x)=>a+(ok(q[x])?q[x]:0),0);
  const v=own(VENUES,o.venue)||o.venue==='custom'?o.venue:'garden',cost=r2(v==='garden'?(+g.rate||0)*(+g.hours||0)+(+g.krate||0)*(+g.khours||0)+sum(g,['late','extra']):v==='marriott'?sum(m,['hire','kitchen','late','extra']):sum(c,['hire','kitchen','extra','other']));
  s.venue=v==='custom'?'other':v;s.name=String(o.name||'').slice(0,60);if(ok(cost))s.costs[s.venue]=cost;
+ const od=(o[v]||{}).deposit;if(ok(od))s.deps[s.venue]=od;
  s.food=r2(i.food*s.guests+i.drinks+i.tableware);s.decor=i.decor+i.linen;s.music=i.dj+i.mc;
  s.more=[['Cake',i.cake],['Photos',i.photo+i.video],['Helpers and cleaning',i.staff+i.cleaning+i.security+i.furniture+i.transport],['Invitations',i.invites],['Other',i.other],['Just in case',i.contingency]].filter(e=>e[1]).concat((Array.isArray(o.x)?o.x:[]).slice(0,30).filter(e=>Array.isArray(e)&&ok(e[1])).map(e=>[String(e[0]??'').slice(0,60),e[1]])).map(e=>line(...e));
  return s;
@@ -224,7 +228,7 @@ const gbp=p=>{const n=Math.round(p),w=n%100===0;return'£'+(n/100).toLocaleStrin
 const vname=()=>S.venue==='other'?S.name.trim()||'Another venue':VENUES[S.venue].name;
 function calc(){
  const extras=P(S.food)+P(S.decor)+P(S.music)+S.more.reduce((a,e)=>a+P(e.amt),0),venue=P(S.costs[S.venue]),total=extras+venue;
- return{extras,venue,total,each:total/S.siblings,dep:P(VENUES[S.venue]?.deposit),left:P(BUDGET)-total};
+ return{extras,venue,total,each:total/S.siblings,dep:P(S.deps[S.venue]),left:P(BUDGET)-total};
 }
 
 /* ===== Drawing ===== */
@@ -235,10 +239,10 @@ function build(){
   +S.more.map(e=>`<div class="row"><input class="name" id="n-${e.id}" data-n="${e.id}" maxlength="60" value="${esc(e.name)}" placeholder="What is it for?" aria-label="What the cost is for" autocomplete="off">${box(e.id,'c-'+e.id,'Cost')}<button type="button" data-del="${e.id}" aria-label="Remove ${esc(e.name||'this cost')}">×</button><span class="err" role="alert"></span></div>`).join('');
  $('costs').className=S.more.length?'':'short';$('vname').value=S.name;sync();
 }
-const get=p=>p==='cost'?S.costs[S.venue]:p[0]==='x'?S.more.find(e=>e.id===p)?.amt:S[p], set=(p,n)=>{if(p==='cost')S.costs[S.venue]=n;else if(p[0]==='x')S.more.find(e=>e.id===p).amt=n;else S[p]=n};
+const get=p=>p==='deposit'?S.deps[S.venue]:p==='cost'?S.costs[S.venue]:p[0]==='x'?S.more.find(e=>e.id===p)?.amt:S[p], set=(p,n)=>{if(p==='deposit')S.deps[S.venue]=n;else if(p==='cost')S.costs[S.venue]=n;else if(p[0]==='x')S.more.find(e=>e.id===p).amt=n;else S[p]=n};
 const show=n=>n==null?'':Number.isInteger(n)?String(n):n.toFixed(2);
 function sync(){
- const c=calc(),o={total:gbp(c.total),each:gbp(c.each),extras:gbp(c.extras),venue:gbp(c.venue),vlabel:'Venue: '+vname(),depEach:gbp(c.dep/S.siblings),'p-garden':gbp(P(S.costs.garden)),'p-marriott':gbp(P(S.costs.marriott)),'p-other':S.costs.other==null?'Any price':gbp(P(S.costs.other)),
+ const c=calc(),o={total:gbp(c.total),each:gbp(c.each),extras:gbp(c.extras),venue:gbp(c.venue),vlabel:'Venue: '+vname(),dep:gbp(c.dep),depEach:gbp(c.dep/S.siblings),'d-garden':S.deps.garden?`plus ${gbp(P(S.deps.garden))} deposit we get back`:'No deposit','d-marriott':S.deps.marriott?`plus ${gbp(P(S.deps.marriott))} deposit we get back`:'Some charges not known yet','p-garden':gbp(P(S.costs.garden)),'p-marriott':gbp(P(S.costs.marriott)),'p-other':S.costs.other==null?'Any price':gbp(P(S.costs.other)),
   head:S.food?`About ${gbp(P(S.food)/S.guests)} a guest`:'',left:c.left<0?`${gbp(-c.left)} over our ${gbp(P(BUDGET))} budget`:`${gbp(c.left)} left of our ${gbp(P(BUDGET))} budget`};
  for(const e of $$('[data-o]'))e.textContent=o[e.dataset.o];
  for(const e of $$('[data-p]'))if(e!==document.activeElement){e.value=show(get(e.dataset.p));if(e.id==='guests')e.closest('.two>div').querySelector('.err').textContent=''}
@@ -273,11 +277,11 @@ function guests(n){S.guests=n;if(S.preset!=='own'){const d=PRESETS[S.preset];S.f
 document.addEventListener('input',e=>{
  const t=e.target,p=t.dataset.p;
  if(p){const r=parse(t.value,p),er=t.closest('.row,.two>div').querySelector('.err');t.setAttribute('aria-invalid',!!r.e);er.textContent=r.e||'';if(r.e)return;
-  if(p==='guests')guests(r.n);else if(get(p)!==r.n){set(p,r.n);if(p!=='cost')S.preset='own'}sync()}
+  if(p==='guests')guests(r.n);else if(get(p)!==r.n){set(p,r.n);if(p!=='cost'&&p!=='deposit')S.preset='own'}sync()}
  else if(t.dataset.n){S.more.find(x=>x.id===t.dataset.n).name=t.value;S.preset='own';sync()}
  else if(t.id==='vname'){S.name=t.value;sync()}
 });
-document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.p&&t.isConnected){if(t.dataset.p==='cost'&&S.costs[S.venue]==null&&S.venue!=='other'){S.costs[S.venue]=VENUES[S.venue].cost;sync()}t.value=show(get(t.dataset.p));t.setAttribute('aria-invalid','false')}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.p&&t.isConnected){if(S.venue!=='other'){const v=S.venue,k=t.dataset.p;if(k==='cost'&&S.costs[v]==null){S.costs[v]=VENUES[v].cost;sync()}if(k==='deposit'&&S.deps[v]==null){S.deps[v]=VENUES[v].deposit;sync()}}t.value=show(get(t.dataset.p));t.setAttribute('aria-invalid','false')}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=radio])'))e.target.blur()});
 document.addEventListener('change',e=>{
  const t=e.target;
