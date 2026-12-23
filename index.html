@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mum's 70th Birthday</title>
-<meta name="claude:search" content="A family budget planner for a 70th birthday party in London. Choose a venue, adjust guests, siblings and every cost, and see the total and each sibling's contribution update instantly. Ivory, blush, plum and gold styling with a sticky summary, venue comparison and WhatsApp sharing. Also a party cost calculator or event budget splitter.">
+<meta name="claude:search" content="A family budget planner for a 70th birthday party in London. Choose a venue, set the guests and who is paying, type in the other costs, and see the final total and what each person pays. Blush, plum and gold flowers with WhatsApp sharing. Also a party cost calculator or event budget splitter.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Family Budget Planner. Adjust any cost and see each sibling's contribution straight away.">
 <meta property="og:title" content="Mum's 70th Birthday: Family Budget Planner">
@@ -36,7 +36,7 @@ button,summary,.btn{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="simple">
+<body>
 
 <style>
 #shared{background:var(--goldink);color:#fff;padding-block:14px}
@@ -80,470 +80,234 @@ header .facts{color:var(--soft);margin-top:8px;font-size:15px}
 </header>
 
 <style>
-#bar{position:sticky;top:0;z-index:5;background:#fffdf8;border-block:1px solid var(--line);box-shadow:0 4px 14px #7b2f501c}
-#bar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding-block:9px}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);box-shadow:0 4px 14px #7b2f501c}
+#bar .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding-block:9px}
 #bar span{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
-#bar b{display:block;font-size:clamp(23px,6.6vw,30px);line-height:1.15;font-weight:700}
-#bar .s b{font-size:18px;font-weight:600}
-#bar .s{border-top:1px solid var(--champ);padding-top:4px}
-#var{border-radius:8px;padding:4px 8px!important;margin-left:-8px;border:0!important}
-.good{background:var(--goodbg)}.good b,.good span{color:var(--good)!important}.bad{background:var(--badbg)}.bad b,.bad span{color:var(--bad)!important}
-@media(min-width:700px){#bar .wrap{grid-template-columns:repeat(4,1fr);align-items:end}#bar .s{border:0}#bar .s b{font-size:22px}}
-#basic .row{grid-template-columns:minmax(0,1fr) auto}#basic b{text-align:right}
-body.simple #bar .s:not(#var){display:none}body.simple #var{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;justify-content:center;margin-top:4px}body.simple #var span{font-size:15px;order:2}body.simple #var b{font-size:17px}
-body.simple section{padding-block:22px}body.simple h2{margin-bottom:12px}
-body.simple .pre{grid-template-columns:repeat(3,1fr)}body.simple .pre label{padding:12px 10px}body.simple .pre strong{font-size:16px}body.simple .pre label::after{top:auto!important;bottom:6px;right:8px!important}body.simple .pre label{padding-bottom:28px}
-body.simple:not(.own) .pre label:last-child{display:none}body.simple.own .pre{grid-template-columns:repeat(2,1fr)}
-@media(min-width:700px){body.simple #bar .wrap{grid-template-columns:repeat(3,1fr);align-items:center}body.simple #var{grid-column:auto}body.simple.own .pre{grid-template-columns:repeat(4,1fr)}}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-block:16px}
-.trio div{font-size:14px;line-height:1.35;color:var(--soft)}.trio b{display:block;color:var(--ink);font-size:19px}
-</style>
-<div id="bar" role="region" aria-label="Budget summary"><div class="wrap">
-  <div><span id="totLabel">Total celebration cost</span><b class="num" data-o="total"></b></div>
-  <div><span>Each sibling pays</span><b class="num" data-o="each"></b></div>
-  <div class="s"><span>Family budget</span><b class="num" data-o="budget"></b></div>
-  <div class="s" id="var"><span data-o="varLabel"></span><b class="num" data-o="variance"></b></div>
-</div></div>
-<div class="wrap">
-  <p class="warn" id="gaps" hidden></p>
-</div>
-
-<style>
-.warn{background:#fdf1d6;border:1px solid #dcbd78;border-radius:10px;padding:12px 14px;font-size:15px;margin-block:12px}
-.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.opts label,.pre label{display:block;position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;cursor:pointer}
+#bar b{display:block;font-size:clamp(23px,6.6vw,30px);line-height:1.15}
+#left{grid-column:1/-1;border-radius:8px;padding:4px 8px;text-align:center;font-size:15px;font-weight:600}
+.good{background:var(--goodbg);color:var(--good)}.bad{background:var(--badbg);color:var(--bad)}
+section{padding-block:22px}h2{margin-bottom:12px}
+.warn{background:#fdf1d6;border:1px solid #dcbd78;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:12px}
+.opts,.pre{display:grid;gap:10px}.opts{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.pre{grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.pre{grid-template-columns:repeat(4,1fr)}}
+.opts label,.pre label{display:block;position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 38px 12px 16px;cursor:pointer}
 .opts input,.pre input,.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .opts label:has(:checked),.pre label:has(:checked){border-color:var(--goldink);box-shadow:inset 0 0 0 1px var(--goldink);background:var(--champ)}
 label:has(input[type=radio]:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
-.opts strong{display:block;font-size:17px;padding-right:26px}.opts small,.pre small{display:block;font-size:14px;color:var(--soft)}
-.opts b{font-size:21px}
+.opts strong,.pre strong{display:block;font-size:17px}.opts b{font-size:21px}small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}
 .opts label:has(:checked)::after,.pre label:has(:checked)::after{content:"✓";position:absolute;right:14px;top:12px;font-weight:700;color:var(--goldink)}
-.trioin{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.big label{font-weight:600;display:block;margin-bottom:8px}
+.two{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.two>div>label,legend{display:block;font-weight:600;margin-bottom:8px;padding:0}fieldset{border:0;margin:0;padding:0}
 .step{display:flex;gap:8px}.step button{width:52px;height:52px;flex:none;border:1px solid var(--gold);border-radius:10px;background:#fff;color:var(--goldink);font-size:24px;line-height:1}
-.box{display:flex;align-items:center;border:1px solid #b08a86;border-radius:10px;background:#fff;padding-left:12px;min-height:46px}
+.box{display:flex;align-items:center;border:1px solid #b08a86;border-radius:10px;background:#fff;padding-left:12px;min-height:48px;flex:1}
 .box:focus-within{outline:3px solid var(--gold);outline-offset:1px}.box i{font-style:normal;color:var(--soft)}
-.box input{border:0;background:none;width:100%;padding:9px 12px 9px 6px;font-variant-numeric:tabular-nums;outline:0;min-height:44px}
-.box input::placeholder{color:var(--amber);opacity:1;font-size:15px}
-.big .box{min-height:52px;flex:1}.big .box input{font-size:21px;font-weight:600}
-.box:has([aria-invalid=true]){border-color:var(--bad)}
-.err{display:block;color:var(--bad);font-size:14px;font-weight:500}.err:empty{display:none}
+.box input{border:0;background:none;width:100%;padding:9px 12px 9px 6px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;outline:0;min-height:46px}
+.box input::placeholder{color:#75606a;opacity:1;font-weight:400}.box:has([aria-invalid=true]){border-color:var(--bad)}
 .seg{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #b08a86;border-radius:10px;overflow:hidden;background:#fff}
-.seg label{position:relative;display:grid;place-items:center;min-height:50px;font-size:20px;font-weight:600;margin:0}.seg label+label{border-left:1px solid var(--line)}
+.seg label{position:relative;display:grid;place-items:center;min-height:50px;font-size:20px;font-weight:600}.seg label+label{border-left:1px solid var(--line)}
 .seg label:has(:checked){background:var(--goldink);color:#fff}.seg label:has(:focus-visible){outline-offset:-4px}
-fieldset{border:0;margin:0;padding:0}legend{padding:0;font-weight:600;margin-bottom:8px}
-.pre{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}@media(min-width:700px){.pre{grid-template-columns:repeat(4,1fr)}}
-.pre strong{font-size:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 130px 40px;gap:4px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row .name{border:1px solid #b08a86;border-radius:10px;min-height:48px;padding:8px 12px;background:#fff;width:100%}
+.row button{height:44px;width:40px;padding:0;border:0;background:none;color:var(--bad);font-size:26px;line-height:1}
+#costs.short .row{grid-template-columns:minmax(0,1fr) 160px}#costs.short .row>span:empty{display:none}
+.err{grid-column:1/-1;display:block;color:var(--bad);font-size:14px}.err:empty{display:none}
+#own{margin-top:12px}#own .row{grid-template-columns:minmax(0,1fr) 170px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum b{font-size:18px}.final{background:var(--champ);border:0;border-radius:12px;padding:14px 16px;margin-top:12px;font-weight:700;font-size:18px}.final b{font-size:28px;line-height:1.1}
+.final+.final{background:var(--goldink);color:#fff;margin-top:8px}
+#toast{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:480px;background:var(--ink);color:#fff;border-radius:12px;padding:6px 16px;min-height:56px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
+#toast button{background:none;border:0;color:#f3dca8;font-weight:700;min-height:44px;padding:0 8px;text-decoration:underline}
 </style>
+<div id="bar" role="region" aria-label="Budget summary"><div class="wrap">
+  <div><span>Final total</span><b class="num" data-o="total"></b></div>
+  <div><span>Each of us pays</span><b class="num" data-o="each"></b></div>
+  <div id="left" data-o="left"></div>
+</div></div>
 <section class="alt"><div class="wrap">
   <h2 id="hv">Where?</h2>
-  <div class="opts" role="radiogroup" aria-labelledby="hv" id="venues"></div>
+  <div class="opts" role="radiogroup" aria-labelledby="hv">
+    <label><input type="radio" name="venue" value="garden"><strong>The Garden of Lewisham</strong><b class="num">£1,555</b><small>plus £400 deposit we get back</small></label>
+    <label><input type="radio" name="venue" value="marriott"><strong>Marriott Hotel</strong><b class="num">£4,000</b><small>Some charges not known yet</small></label>
+    <label><input type="radio" name="venue" value="other"><strong>Another venue</strong><b class="num" data-o="otherCost"></b><small>Type in your own</small></label>
+  </div>
+  <div id="own" hidden>
+    <div class="row"><label for="vname">Venue name</label><input class="name" id="vname" maxlength="60" autocomplete="off"></div>
+    <div class="row"><label for="vcost">Venue cost</label><div class="box"><i>£</i><input id="vcost" data-p="cost" inputmode="decimal" placeholder="0" autocomplete="off"></div><span class="err" role="alert"></span></div>
+  </div>
+  <p class="warn" id="mnote" hidden>We don't know all of the Marriott's charges yet, so the real cost could be higher.</p>
 </div></section>
-<section><div class="wrap trioin">
-  <div class="big"><label for="guests">How many guests?</label><div class="step"><button type="button" data-step="-10" aria-label="10 fewer guests">−</button><div class="box"><input id="guests" data-p="guests" inputmode="numeric" autocomplete="off"></div><button type="button" data-step="10" aria-label="10 more guests">+</button></div><span class="err" role="alert"></span></div>
+<section><div class="wrap two">
+  <div><label for="guests">How many guests?</label><div class="step"><button type="button" data-step="-10" aria-label="10 fewer guests">−</button><div class="box"><input id="guests" data-p="guests" inputmode="numeric" autocomplete="off"></div><button type="button" data-step="10" aria-label="10 more guests">+</button></div><span class="err" role="alert"></span></div>
   <fieldset><legend>How many of us are paying?</legend><div class="seg" id="sibs"></div></fieldset>
 </div></section>
 <section class="alt"><div class="wrap">
   <h2 id="hp">What sort of party?</h2>
-  <div class="pre" role="radiogroup" aria-labelledby="hp" id="presets"></div>
+  <div class="pre" role="radiogroup" aria-labelledby="hp">
+    <label><input type="radio" name="preset" value="own"><strong>My own</strong><small>I'll type the costs</small></label>
+    <label><input type="radio" name="preset" value="economy"><strong>Economy</strong><small>We do most of it</small></label>
+    <label><input type="radio" name="preset" value="balanced"><strong>Balanced</strong><small>Some paid help</small></label>
+    <label><input type="radio" name="preset" value="premium"><strong>Premium</strong><small>Mostly paid help</small></label>
+  </div>
+  <p class="note">Economy, Balanced and Premium fill in rough guesses below, which you can change.</p>
 </div></section>
 <section><div class="wrap">
   <h2>What it pays for</h2>
-  <div class="rows" id="basic"></div>
-  <p class="note">Most of these are estimates for now.</p>
-  <a style="margin-top:18px" class="btn main" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Share My Budget on WhatsApp</a>
-  <button class="btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="more" style="width:100%;margin-top:10px">Change individual costs</button>
+  <div id="costs"></div>
+  <button class="btn" id="add" type="button" style="width:100%;margin:12px 0">Add another cost</button>
+  <div class="sum"><span>These costs</span><b class="num" data-o="extras"></b></div>
+  <div class="sum"><span data-o="vlabel"></span><b class="num" data-o="venue"></b></div>
+  <div class="sum final"><span>Final total</span><b class="num" data-o="total"></b></div>
+  <div class="sum final"><span>Each of us pays</span><b class="num" data-o="each"></b></div>
+  <p class="note" id="dep">Plus a £400 venue deposit (<span data-o="depEach"></span> each), which we get back afterwards.</p>
+  <a class="btn main" id="wa" style="margin-top:16px" target="_blank" rel="noopener" href="https://wa.me/">Share My Budget on WhatsApp</a>
+  <button class="btn" id="reset" type="button" style="width:100%;margin-top:10px">Start again</button>
 </div></section>
-<div id="more" hidden>
-<section class="alt"><div class="wrap">
-  <div class="big"><label for="budget">Target family budget</label><div class="box"><i>£</i><input id="budget" data-p="budget" inputmode="decimal" autocomplete="off"></div><span class="err" role="alert"></span></div>
-  <div class="trio">
-    <div><b class="num" data-o="deposit"></b>Refundable deposits</div>
-    <div><b class="num" data-o="cash"></b>Cash needed before the event</div>
-    <div><b class="num" data-o="perGuest"></b>Cost per guest</div>
-  </div>
-  <p class="note" style="margin:0 0 8px">The total is money spent for good. Cash needed also includes deposits, which come back after the event.</p>
-  <p class="note" id="preNote" role="status"></p>
-</div></section>
-
-<style>
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.row .err{grid-column:1/-1;text-align:right}.row small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
-.row.sum{font-weight:700}.row.sum output,.row.sum b{text-align:right;font-size:19px}
-.ptab{width:100%;border-collapse:collapse;margin-top:14px;background:#fff}
-.ptab th,.ptab td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}.ptab th:first-child,.ptab td:first-child{text-align:left}
-.ptab thead th{font-size:14px;color:var(--soft);font-weight:600;line-height:1.3;vertical-align:bottom}.ptab tbody th{font-weight:500}
-@media(max-width:400px){.ptab{font-size:14px}.ptab th,.ptab td{padding-inline:4px}.ptab .un{font-size:13px}}
-.ptab tr.on{background:var(--champ)}.ptab tr.tot>*{font-weight:700}
-.rates{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
-.rates button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 12px;text-align:left;min-height:56px;line-height:1.35}
-.rates b{display:block}.rates small{font-size:14px;color:var(--soft)}.rates [aria-pressed=true]{background:var(--champ);border-color:var(--goldink)}
-.bars summary>.track{grid-row:2}.bars summary::after{grid-row:1;grid-column:3}
-details>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 0;font-weight:600;font-size:17px;border-bottom:1px solid var(--line)}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;color:var(--goldink);width:18px;text-align:center;flex:none}details[open]>summary::after{content:"−"}summary .num{margin-left:auto}
-details .rows{border:0;padding-left:12px;border-left:3px solid var(--champ)}
-.cust{grid-template-columns:minmax(0,1fr) 112px 44px}.cust>input{border:1px solid #b08a86;border-radius:10px;min-height:46px;padding:8px 12px;background:#fff;width:100%}
-.cust button{height:44px;border:0;background:none;color:var(--bad);font-size:24px}
-</style>
-<section><div class="wrap"><h2 id="vcTitle"></h2><div id="vcost"></div></div></section>
-<section class="alt"><div class="wrap">
-  <h2>Catering calculator</h2><p class="lead">Food is charged per guest. Everything else is a single amount.</p>
-  <div class="rows" id="cater"></div>
-  <h3 style="margin-top:26px">What different food budgets come to</h3><p class="note" style="margin-top:4px">For <span data-o="guests"></span> guests. Tap one to use it.</p>
-  <div class="rates" id="rates"></div>
-  <p class="note">Lower food budgets are likely to need family-prepared food or a lot of voluntary help. Economy assumes the family organises catering, helps to serve and takes on some of the jobs.</p>
-</div></section>
-<section><div class="wrap">
-  <h2>Every other expense</h2><p class="lead">£0 means nothing is set aside yet. It doesn't mean the service is included or free. If your venue package covers something, leave it at £0 here so it isn't counted twice.</p>
-  <div id="cats"></div>
-  <button class="btn" id="addx" type="button" style="margin-top:16px">Add an expense</button>
-  <details id="full" style="margin-top:26px"><summary>Full cost table with statuses</summary><div id="ftable"></div></details>
-</div></section>
-
-<style>
-.bars{display:grid;gap:4px}.bars details>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;border:0;gap:4px 12px;padding:8px 0;font-size:16px}
-.track{grid-column:1/-1;height:12px;background:var(--champ);border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:var(--gold);border-radius:4px}
-.bars ul{margin:0 0 10px;padding:0 0 0 12px;list-style:none;font-size:15px;color:var(--soft)}.bars li{display:flex;justify-content:space-between;gap:12px}
-.vs{display:grid;gap:16px;margin-block:6px 8px;position:relative}.vs .t{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:4px}
-.vs .bar{height:30px;background:#fff;border:1px solid var(--line);border-radius:6px;position:relative;display:flex}
-.vs .fill{background:var(--gold);border-radius:5px 0 0 5px}.vs .q{width:28px;background:repeating-linear-gradient(135deg,var(--gold) 0 3px,#fff 3px 8px);border:1px dashed var(--goldink)}
-.vs .m{position:absolute;top:-5px;bottom:-5px;border-left:3px solid var(--ink)}
-.un{color:var(--amber);font-size:14px;white-space:normal;font-weight:600}
-.diff{background:var(--champ);border-radius:12px;padding:14px 16px;margin-top:14px}
-.ft{width:100%;border-collapse:collapse}.ft th,.ft td{padding:10px 8px 10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}.ft thead th{font-size:14px;color:var(--soft);font-weight:600}
-.ft .box{width:140px}.ft select{min-height:46px;border:1px solid #b08a86;border-radius:10px;background:#fff;padding:8px;width:100%}
-.ft tbody th{font-weight:600}
-@media(max-width:640px){.ft thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}.ft,.ft tbody{display:block}.ft tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line)}.ft th,.ft td{border:0;padding:0}.ft .box{width:100%}.ft .q{grid-row:2;grid-column:1/-1;color:var(--soft);font-size:14px}.ft .t{grid-row:1;grid-column:2;text-align:right;font-weight:700}}
-.qs{columns:2 300px;column-gap:32px;padding-left:20px;margin:16px 0 0}.qs li{break-inside:avoid;padding:5px 0}
-</style>
-<section class="alt"><div class="wrap"><h2>Where the money goes</h2><p class="lead">Tap a line to see what's in it.</p><div class="bars" id="chart"></div><p class="note">Serving staff are counted under staffing here.</p></div></section>
-<section><div class="wrap">
-  <h2>Garden of Lewisham and Marriott, side by side</h2><p class="lead">Same guests and same non-venue costs for both. The dark line marks the family budget.</p>
-  <div class="vs" id="vs"></div><div class="diff" id="diff"></div><table class="ptab" id="cmp"></table>
-</div></section>
-<section class="alt"><div class="wrap">
-  <h2>What each of us would pay</h2><p class="lead">The up-front amount includes refundable deposits, which come back after the event.</p>
-  <table class="ptab" id="contrib"></table>
-</div></section>
-<section><div class="wrap">
-  <h2>Before booking</h2>
-  <details><summary>Questions to ask the venue</summary><ul class="qs">
-<li>Can the venue seat 200 guests banquet-style?</li><li>Are tables and chairs included?</li><li>Are tablecloths included?</li><li>Is external catering permitted?</li><li>Is kitchen access included or charged separately?</li><li>Can the family bring its own drinks?</li><li>Are there corkage charges?</li><li>Are bar staff included?</li><li>Are security staff included?</li><li>Are cleaning charges included?</li><li>Is sound equipment included?</li><li>Is there a dance floor?</li><li>Is early access available for decorators?</li><li>Are prices inclusive of VAT?</li><li>What are the cancellation conditions?</li><li>What are the refundable deposit conditions?</li><li>Are there additional service charges?</li><li>Is parking available?</li>
-  </ul></details>
-</div></section>
-
-<style>
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.acts .btn{flex:1 1 200px}
-#manual{width:100%;min-height:180px;margin-top:12px;font:15px/1.5 inherit;padding:12px;border:1px solid var(--line);border-radius:10px}
-.open{display:flex;gap:8px;margin-top:6px}.open input{flex:1;border:1px solid #b08a86;border-radius:10px;min-height:46px;padding:8px 12px;background:#fff}
-#toast{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));margin:auto;max-width:480px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}
-#toast button{background:none;border:0;color:#f3dca8;font-weight:700;min-height:44px;padding:0 8px;text-decoration:underline}
-#paper{display:none}
-@media print{body>*:not(#paper){display:none!important}#paper{display:block;padding:10mm;font-size:12pt}#paper h1{font-size:26pt;margin-bottom:4mm}#paper table{width:100%;border-collapse:collapse;margin-bottom:6mm}#paper td{border-bottom:1px solid #ccc;padding:2mm 0}#paper td+td{text-align:right}}
-</style>
-<section class="alt" id="share"><div class="wrap">
-  <h2>Copy, print or start again</h2>
-  <div class="acts"><button class="btn" id="copy" type="button">Copy Budget Summary</button><button class="btn" id="copyl" type="button">Copy Budget Link</button><button class="btn" id="print" type="button">Print summary</button></div>
-  <textarea id="manual" readonly hidden aria-label="Text to copy"></textarea>
-  <div style="margin-top:24px"><label for="paste"><strong>Been sent a budget link?</strong> Paste it here to view it.</label><form class="open" id="openf"><input id="paste" autocomplete="off"><button class="btn">View</button></form></div>
-  <h3 style="margin-top:32px">Start again</h3>
-  <p class="note" id="saved" style="margin-top:4px"></p>
-  <div class="acts"><button class="btn" id="reset" type="button">Reset to default budget</button><button class="btn" id="clear" type="button">Clear saved settings</button></div>
-  <p class="note">No login, and nothing about you is collected. Your figures stay on this device and travel only inside links you choose to share.</p>
-</div></section>
-</div>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
-<div id="paper"></div>
 
 <script>
 {
-/* ===== 1. Data: edit defaults here ===== */
-// When hosted inside a Claude page the site can't read its own address, so it is set here. Ignored on Vercel.
-const HOSTED_URL='';
-const KEY='mum70.budget.v1', MAX=1e6;
-// id: [label, category, economy, balanced, premium]
-const ITEMS={
- food:['Food per guest','catering',5,10,20], drinks:['Drinks and refreshments','catering',200,350,600],
- staff:['Serving staff','staffing',0,200,400], tableware:['Plates, cutlery and napkins','catering',75,100,150],
- decor:['Decorations','decor',200,400,800], linen:['Tablecloths and linen','decor',0,0,0],
- dj:['DJ and sound system','ent',200,350,500], mc:['MC','ent',0,150,300],
- photo:['Photography','photo',0,250,500], video:['Videography','photo',0,0,0],
- cleaning:['Cleaning','staffing',50,100,150], security:['Security','staffing',0,0,0],
- furniture:['Furniture hire','staffing',0,0,0], transport:['Transport and logistics','staffing',0,0,0],
- cake:['Birthday cake','other',100,150,250], invites:['Invitations','other',0,0,50],
- other:['Other expenses','other',0,0,0], contingency:['Contingency','cont',150,300,500]};
-const CATS={venue:'Venue',catering:'Catering and drinks',decor:'Decorations',ent:'Entertainment',photo:'Photography and videography',staffing:'Staffing and logistics',other:'Other expenditure',cont:'Contingency'};
-const PRE=['economy','balanced','premium'], CATER=['food','drinks','staff','tableware'];
-const VEN={garden:'The Garden of Lewisham',marriott:'Marriott Hotel',custom:'Another venue'};
-// Venue fields. null = not confirmed (never treated as a confirmed £0).
-const VF={
- garden:{rate:['Venue hire per hour',140],hours:['Venue hire hours',9],krate:['Kitchen hire per hour',50],khours:['Kitchen hire hours',5],late:['Extension beyond midnight',45],extra:['Additional venue charges',0],deposit:['Refundable deposit',400]},
- marriott:{hire:['Hall hire',4000],kitchen:['Kitchen hire',null],late:['Late-night charges',null],extra:['Additional venue charges',null],deposit:['Refundable deposit',null]},
- custom:{hire:['Venue hire',null],kitchen:['Kitchen hire',null],extra:['Additional charges',null],other:['Other venue costs',null],deposit:['Refundable deposit',null]}};
-const TINT={venue:'#7b2f50',catering:'#d9798d',decor:'#c29a4e',ent:'#7f9670',photo:'#6f8fae',staffing:'#9a7fb0',other:'#c97d5a',cont:'#a3929a'};
-const STAT={quoted:'Quoted',estimated:'Estimated',unconfirmed:'Unconfirmed'};
-const MNOTE='Marriott pricing is provisional. Additional charges, catering requirements and venue inclusions are awaiting confirmation.';
+/* ===== Figures to edit ===== */
+const HOSTED_URL=''; // Only used when hosted inside a Claude page
+const KEY='mum70.simple.v1', BUDGET=3000, MAX=1e6;
+const VENUES={garden:{name:'The Garden of Lewisham',cost:1555,deposit:400},marriott:{name:'Marriott Hotel',cost:4000,deposit:0}};
+const MAIN={food:'Food and drink',decor:'Decorations',music:'Music and hosting'};
+// Rough guesses. Food and drink = perGuest x guests + fixed.
+const PRESETS={
+ economy:{perGuest:5,fixed:275,decor:200,music:200,more:[['Cake',100],['Cleaning',50],['Just in case',150]]},
+ balanced:{perGuest:10,fixed:450,decor:400,music:500,more:[['Cake',150],['Photos',250],['Helpers and cleaning',300],['Just in case',300]]},
+ premium:{perGuest:20,fixed:750,decor:800,music:800,more:[['Cake',250],['Photos',500],['Helpers and cleaning',550],['Invitations',50],['Just in case',500]]}};
 
-/* ===== 2. State ===== */
-const preset=p=>Object.fromEntries(Object.entries(ITEMS).map(([k,v])=>[k,v[2+PRE.indexOf(p)]]));
-const fresh=()=>({venue:'garden',guests:200,siblings:5,budget:3000,preset:'economy',base:'economy',items:preset('economy'),extras:[],
- v:Object.fromEntries(Object.entries(VF).map(([k,f])=>[k,Object.fromEntries(Object.entries(f).map(([a,b])=>[a,b[1]]))])),name:'',status:{},mine:null});
-const clone=o=>JSON.parse(JSON.stringify(o));
-const okNum=(n,max=MAX)=>typeof n==='number'&&isFinite(n)&&n>=0&&n<=max;
-const r2=n=>Math.round((n+1e-9)*100)/100;
-const isHours=f=>f==='hours'||f==='khours';
-const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
-const cleanExtras=a=>(Array.isArray(a)?a:[]).slice(0,40).filter(Array.isArray).map((e,i)=>({id:'x'+i,name:String(e[0]??'').slice(0,60),amt:okNum(e[1])?r2(e[1]):0}));
-
-// Compact form holding only what differs from the defaults. Used for links and for saving.
-function pack(s){
- const d=fresh(),o={},diff=(a,b)=>{const r={};for(const k in a)if(a[k]!==b[k])r[k]=a[k];return Object.keys(r).length?r:undefined};
- for(const k of['venue','guests','siblings','budget','preset','base','name'])if(s[k]!==d[k])o[k]=s[k];
- o.i=diff(s.items,preset(s.base));
- for(const k in VF)o[k]=diff(s.v[k],d.v[k]);
- if(s.extras.length)o.x=s.extras.map(e=>[e.name,e.amt]);
- if(Object.keys(s.status).length)o.st=s.status;
- return o;
-}
-// Rebuilds a safe state from untrusted input: known keys and valid numbers only.
-function unpack(o){
+/* ===== State: a cost of null is an empty box ===== */
+const $=i=>document.getElementById(i), $$=q=>[...document.querySelectorAll(q)], clone=o=>JSON.parse(JSON.stringify(o));
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k), ok=n=>typeof n==='number'&&isFinite(n)&&n>=0&&n<=MAX, r2=n=>Math.round((n+1e-9)*100)/100;
+let seq=0, S, shared=false, undo=null, tt;
+const line=(name,amt)=>({id:'x'+ ++seq,name,amt});
+const fresh=()=>({venue:'garden',name:'',cost:null,guests:200,siblings:5,preset:'own',food:null,decor:null,music:null,more:[],mine:null});
+function fill(s,p){const d=PRESETS[p];s.preset=p;s.food=r2(d.perGuest*s.guests+d.fixed);s.decor=d.decor;s.music=d.music;s.more=d.more.map(m=>line(...m))}
+const pack=s=>({v:s.venue,n:s.name,c:s.cost,g:s.guests,s:s.siblings,p:s.preset,f:s.food,d:s.decor,m:s.music,x:s.more.map(e=>[e.name,e.amt])});
+function unpack(o){ // Accepts only known fields and valid numbers
  if(!o||typeof o!=='object'||Array.isArray(o))return null;
- const s=fresh();
- if(own(VEN,o.venue))s.venue=o.venue;
- if(Number.isInteger(o.guests)&&o.guests>=1&&o.guests<=5000)s.guests=o.guests;
- if([1,2,3,4,5].includes(o.siblings))s.siblings=o.siblings;
- if(okNum(o.budget))s.budget=r2(o.budget);
- if(PRE.includes(o.base))s.base=o.base;
- if(PRE.includes(o.preset)||o.preset==='custom')s.preset=o.preset;
- if(typeof o.name==='string')s.name=o.name.slice(0,60);
- s.items=preset(s.base);
- for(const k in ITEMS)if(o.i&&own(o.i,k)&&okNum(o.i[k]))s.items[k]=r2(o.i[k]);
- for(const k in VF)for(const f in VF[k])if(o[k]&&own(o[k],f)&&(o[k][f]===null||okNum(o[k][f],isHours(f)?100:MAX)))s.v[k][f]=o[k][f];
- s.extras=cleanExtras(o.x);
- if(o.st&&typeof o.st==='object')for(const k of Object.keys(o.st).slice(0,120))if(/^[a-z]+\.[a-z0-9]+$/.test(k)&&own(STAT,o.st[k]))s.status[k]=o.st[k];
- if(o.mine&&typeof o.mine==='object'){const m=unpack({base:o.mine.base,i:o.mine.i,x:o.mine.x});s.mine={base:m.base,items:m.items,extras:m.extras}}
+ const s=fresh(),num=v=>ok(v)?r2(v):null;
+ if(o.v==='other'||own(VENUES,o.v))s.venue=o.v;
+ s.name=String(o.n??'').slice(0,60);s.cost=num(o.c);
+ if(Number.isInteger(o.g)&&o.g>=1&&o.g<=5000)s.guests=o.g;
+ if([1,2,3,4,5].includes(o.s))s.siblings=o.s;
+ if(own(PRESETS,o.p))s.preset=o.p;
+ s.food=num(o.f);s.decor=num(o.d);s.music=num(o.m);
+ s.more=(Array.isArray(o.x)?o.x:[]).slice(0,30).filter(Array.isArray).map(e=>line(String(e[0]??'').slice(0,60),num(e[1])));
  return s;
 }
-// Link text uses letters, digits and hyphens only, so chat apps never cut it short.
-const encode=s=>'b-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(pack(s))))).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1');
-function decode(h){
- const m=/#?b-([A-Za-z0-9-]+)/.exec(h||'');if(!m)return null;
- try{return unpack(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-0/g,'+').replace(/-1/g,'/')),c=>c.charCodeAt(0)))))}catch{return null}
+// Budget links shared from the earlier, longer version still open with the same total.
+function fromOld(o){
+ if(!o||typeof o!=='object')return null;
+ const k=['food','drinks','staff','tableware','decor','linen','dj','mc','photo','video','cleaning','security','furniture','transport','cake','invites','other','contingency'],
+  base={economy:[5,200,0,75,200,0,200,0,0,0,50,0,0,0,100,0,0,150],balanced:[10,350,200,100,400,0,350,150,250,0,100,0,0,0,150,0,0,300],premium:[20,600,400,150,800,0,500,300,500,0,150,0,0,0,250,50,0,500]};
+ const b=base[own(base,o.base)?o.base:'economy'],i={};k.forEach((n,x)=>i[n]=o.i&&own(o.i,n)&&ok(o.i[n])?o.i[n]:b[x]);
+ const s=fresh();if(Number.isInteger(o.guests)&&o.guests>0&&o.guests<=5000)s.guests=o.guests;if([1,2,3,4,5].includes(o.siblings))s.siblings=o.siblings;
+ const g={rate:140,hours:9,krate:50,khours:5,late:45,extra:0,...(o.garden||{})},m={hire:4000,...(o.marriott||{})},c=o.custom||{},sum=(q,f)=>f.reduce((a,x)=>a+(ok(q[x])?q[x]:0),0);
+ const v=own(VENUES,o.venue)||o.venue==='custom'?o.venue:'garden',cost=r2(v==='garden'?(+g.rate||0)*(+g.hours||0)+(+g.krate||0)*(+g.khours||0)+sum(g,['late','extra']):v==='marriott'?sum(m,['hire','kitchen','late','extra']):sum(c,['hire','kitchen','extra','other']));
+ if(v!=='custom'&&cost===VENUES[v].cost)s.venue=v;else{s.venue='other';s.name=v==='custom'?String(o.name||'').slice(0,60):VENUES[v].name;s.cost=ok(cost)?cost:null}
+ s.food=r2(i.food*s.guests+i.drinks+i.tableware);s.decor=i.decor+i.linen;s.music=i.dj+i.mc;
+ s.more=[['Cake',i.cake],['Photos',i.photo+i.video],['Helpers and cleaning',i.staff+i.cleaning+i.security+i.furniture+i.transport],['Invitations',i.invites],['Other',i.other],['Just in case',i.contingency]].filter(e=>e[1]).concat((Array.isArray(o.x)?o.x:[]).slice(0,30).filter(e=>Array.isArray(e)&&ok(e[1])).map(e=>[String(e[0]??'').slice(0,60),e[1]])).map(e=>line(...e));
+ return s;
+}
+// Links use letters, digits and hyphens only, so chat apps never cut them short.
+const encode=s=>'c-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(pack(s))))).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1');
+function decode(h){const m=/#([bc])-([A-Za-z0-9-]+)/.exec(h||'');if(!m)return null;
+ try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[2].replace(/-0/g,'+').replace(/-1/g,'/')),c=>c.charCodeAt(0))));return m[1]==='b'?fromOld(o):unpack(o)}catch{return null}}
+
+/* ===== Sums, in whole pence ===== */
+const P=n=>Math.round((n||0)*100);
+const gbp=p=>{const n=Math.round(p),w=n%100===0;return'£'+(n/100).toLocaleString('en-GB',{minimumFractionDigits:w?0:2,maximumFractionDigits:2})};
+const vname=()=>S.venue==='other'?S.name.trim()||'Another venue':VENUES[S.venue].name;
+function calc(){
+ const extras=P(S.food)+P(S.decor)+P(S.music)+S.more.reduce((a,e)=>a+P(e.amt),0),venue=P(S.venue==='other'?S.cost:VENUES[S.venue].cost),total=extras+venue;
+ return{extras,venue,total,each:total/S.siblings,dep:P(VENUES[S.venue]?.deposit),left:P(BUDGET)-total};
 }
 
-/* ===== 3. Calculations (whole pence throughout) ===== */
-const P=n=>Math.round((n||0)*100+1e-6), mul=(a,b)=>a==null||b==null?null:Math.round(a*b*100+1e-6);
-function lines(s,k){
- const v=s.v[k],one=f=>({f,label:VF[k][f][0],qty:'',total:v[f]==null?null:P(v[f])});
- return k==='garden'?[{f:'rate',label:'Venue hire including bar access',qty:(v.hours??'?')+' hours',total:mul(v.rate,v.hours)},{f:'krate',label:'Kitchen hire',qty:(v.khours??'?')+' hours',total:mul(v.krate,v.khours)},one('late'),one('extra')]
-  :Object.keys(VF[k]).filter(f=>f!=='deposit').map(one);
-}
-function calc(s,k=s.venue){
- const ls=lines(s,k),dep=s.v[k].deposit,venue=ls.reduce((a,l)=>a+(l.total||0),0),food=mul(s.guests,s.items.food);
- const cat={venue,catering:food,decor:0,ent:0,photo:0,staffing:0,other:0,cont:0};let rest=0;
- for(const i in ITEMS)if(i!=='food'){const p=P(s.items[i]);rest+=p;cat[ITEMS[i][1]]+=p}
- for(const e of s.extras){rest+=P(e.amt);cat.other+=P(e.amt)}
- const total=venue+food+rest,deposit=P(dep),cash=total+deposit;
- return{ls,venue,food,rest,cat,total,deposit,cash,each:total/s.siblings,eachCash:cash/s.siblings,variance:P(s.budget)-total,perGuest:total/s.guests,
-  catering:food+P(s.items.drinks)+P(s.items.staff)+P(s.items.tableware),
-  missing:ls.filter(l=>l.total==null).map(l=>l.label).concat(dep==null?['Refundable deposit']:[]),depNull:dep==null,venueGap:ls.some(l=>l.total==null)};
-}
-const gbp=p=>{const n=Math.round(p),w=n%100===0;return(n<0?'−':'')+'£'+(Math.abs(n)/100).toLocaleString('en-GB',{minimumFractionDigits:w?0:2,maximumFractionDigits:2})};
-
-/* ===== 4. Drawing ===== */
-const $=i=>document.getElementById(i), $$=q=>[...document.querySelectorAll(q)];
+/* ===== Drawing ===== */
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S=fresh(), shared=false, undoTo=null, seq=100;
-const vname=(s=S,k=s.venue)=>k==='custom'?(s.name.trim()||'Another venue'):VEN[k];
-const get=p=>{const[a,b,c]=p.split('.');return a==='items'?S.items[b]:a==='v'?S.v[b][c]:a==='x'?S.extras.find(e=>e.id===b)?.amt:S[a]};
-const set=(p,n)=>{const[a,b,c]=p.split('.');if(a==='items')S.items[b]=n;else if(a==='v')S.v[b][c]=n;else if(a==='x')S.extras.find(e=>e.id===b).amt=n;else S[a]=n};
-const field=(p,label,id,hrs)=>`<div class="box">${hrs?'':'<i>£</i>'}<input id="${id}" data-p="${p}" inputmode="decimal" autocomplete="off"${label?` aria-label="${esc(label)}"`:''}${p.startsWith('v.')?` placeholder="${S.venue==='custom'?'Not entered':'Unconfirmed'}"`:''}></div>`;
-const row=(p,label,sub='',hrs)=>{const id='f-'+p.replace(/\./g,'-');return`<div class="row"><label for="${id}">${esc(label)}${sub?`<small>${sub}</small>`:''}</label>${field(p,'',id,hrs)}<span class="err" role="alert"></span></div>`};
-const status=(key,isNull)=>isNull?'unconfirmed':S.status[key]||(key.startsWith('garden.')?'quoted':'estimated');
-
-// Rebuilds controls. Only runs when the set of controls changes, so typing never loses focus.
+const box=(p,id,label)=>`<div class="box"><i>£</i><input id="${id}" data-p="${p}" inputmode="decimal" placeholder="0" autocomplete="off"${label?` aria-label="${label}"`:''}></div>`;
 function build(){
- $('venues').innerHTML=Object.keys(VEN).map(k=>`<label><input type="radio" name="venue" value="${k}"${S.venue===k?' checked':''}><strong data-o="n-${k}"></strong><b class="num" data-o="v-${k}"></b><small data-o="d-${k}"></small></label>`).join('');
- $('sibs').innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="sib" value="${n}"${S.siblings===n?' checked':''} aria-label="${n} contributing">${n}</label>`).join('');
- $('presets').innerHTML=[...PRE,'custom'].map(p=>`<label><input type="radio" name="preset" value="${p}"><strong>${p[0].toUpperCase()+p.slice(1)}</strong><small>${{economy:'We do most of it',balanced:'Some paid help',premium:'Mostly paid help',custom:'Changed by you'}[p]}</small></label>`).join('');
- const k=S.venue,F=VF[k];
- $('vcTitle').textContent=k==='custom'?'Your venue costs':VEN[k]+' costs';
- $('vcost').innerHTML=(k==='garden'?'<p class="lead">Figures as communicated to the family. Holds about 200 people, though seated banquet capacity is still to be confirmed. Available until 1am. Bar access is included, drinks are not assumed to be.</p>'
-  :k==='marriott'?`<p class="warn">${MNOTE}</p><p class="lead">The exact Marriott property isn't confirmed. Leave a cost empty while it's unconfirmed. Enter 0 only when you know there's no charge.</p>`
-  :'<p class="lead">Fill in what you know. Empty costs are treated as not yet known. Enter 0 if there\'s no charge.</p>')
-  +'<div class="rows">'+(k==='custom'?`<div class="row"><label for="vn">Venue name</label><div class="box"><input id="vn" maxlength="60" autocomplete="off" value="${esc(S.name)}"></div></div>`:'')
-  +Object.keys(F).filter(f=>f!=='deposit').map(f=>row(`v.${k}.${f}`,F[f][0],'',isHours(f))).join('')
-  +'<div class="row sum"><span>Venue cost</span><output class="num" data-o="venue"></output></div>'
-  +row(`v.${k}.deposit`,'Refundable deposit','Returned after the event, so not part of the cost')
-  +'<div class="row sum"><span>Cash needed for the venue</span><output class="num" data-o="venueCash"></output></div></div>';
- $('cater').innerHTML=`<div class="row"><label for="g2">Number of guests</label><div class="box"><input id="g2" data-p="guests" inputmode="numeric" autocomplete="off"></div><span class="err" role="alert"></span></div>`
-  +CATER.map(i=>row('items.'+i,ITEMS[i][0],i==='food'?'<span data-o="food"></span> for all guests':'')).join('')+'<div class="row sum"><span>Total catering</span><output class="num" data-o="catering"></output></div>';
- const opened=$$('#cats details').filter(d=>d.open).map(d=>d.dataset.c),first=!$('cats').children.length;
- $('cats').innerHTML=['decor','ent','photo','staffing','other','cont'].map((c,n)=>`<details data-c="${c}"${(first?n<2:opened.includes(c))?' open':''}><summary>${CATS[c]}<span class="num" data-o="c-${c}"></span></summary><div class="rows">`
-  +Object.keys(ITEMS).filter(i=>ITEMS[i][1]===c&&!CATER.includes(i)).map(i=>row('items.'+i,ITEMS[i][0])).join('')
-  +(c==='staffing'?'<div class="row"><span>Serving staff<small>Edit in the catering calculator</small></span><b class="num" style="text-align:right" data-o="staff"></b></div>':'')
-  +(c==='other'?S.extras.map(e=>`<div class="row cust"><input data-n="${e.id}" id="n-${e.id}" maxlength="60" value="${esc(e.name)}" placeholder="Name this expense" aria-label="Expense name">${field('x.'+e.id,'Cost',"f-x-"+e.id)}<button type="button" data-del="${e.id}" aria-label="Remove ${esc(e.name||'expense')}">×</button><span class="err" role="alert"></span></div>`).join(''):'')+'</div></details>').join('');
- buildTable();sync();
+ $('costs').innerHTML=Object.entries(MAIN).map(([k,l])=>`<div class="row"><label for="c-${k}">${l}${k==='food'?'<small data-o="head"></small>':''}</label>${box(k,'c-'+k)}<span></span><span class="err" role="alert"></span></div>`).join('')
+  +S.more.map(e=>`<div class="row"><input class="name" id="n-${e.id}" data-n="${e.id}" maxlength="60" value="${esc(e.name)}" placeholder="What is it for?" aria-label="What the cost is for" autocomplete="off">${box(e.id,'c-'+e.id,'Cost')}<button type="button" data-del="${e.id}" aria-label="Remove ${esc(e.name||'this cost')}">×</button><span class="err" role="alert"></span></div>`).join('');
+ $('costs').className=S.more.length?'':'short';$('vname').value=S.name;sync();
 }
-function buildTable(){
- const k=S.venue,rows=[...lines(S,k).map(l=>[`${k}.${l.f}`,`v.${k}.${l.f}`,l.label]),...Object.keys(ITEMS).map(i=>['i.'+i,'items.'+i,i==='food'?'Food':ITEMS[i][0]]),...S.extras.map(e=>['x.'+e.id,'x.'+e.id,e.name||'Unnamed expense']),[k+'.deposit',`v.${k}.deposit`,'Refundable deposit (not in total)']];
- $('ftable').innerHTML='<table class="ft"><thead><tr><th>Expense</th><th>Quantity</th><th>Unit cost</th><th>Total</th><th>Status</th></tr></thead><tbody>'+rows.map(([key,p,l],n)=>`<tr><th scope="row" data-o="tl-${key}">${esc(l)}</th><td class="q" data-o="tq-${key}"></td><td>${field(p,l+' unit cost','t-'+n)}<span class="err" role="alert"></span></td><td class="t num" data-o="tt-${key}"></td><td><select data-s="${key}" id="s-${n}" aria-label="${esc(l)} status">${Object.entries(STAT).map(([a,b])=>`<option value="${a}">${b}</option>`).join('')}</select></td></tr>`).join('')+'</tbody></table>';
-}
-const inVal=n=>n==null?'':Number.isInteger(n)?String(n):String(r2(n));
-// Refreshes every figure. Runs on each keystroke.
+const get=p=>p[0]==='x'?S.more.find(e=>e.id===p)?.amt:S[p], set=(p,n)=>{if(p[0]==='x')S.more.find(e=>e.id===p).amt=n;else S[p]=n};
+const show=n=>n==null?'':Number.isInteger(n)?String(n):n.toFixed(2);
 function sync(){
- const c=calc(S),o={},A=calc(S,'garden'),B=calc(S,'marriott');
- Object.assign(o,{total:gbp(c.total),each:gbp(c.each),budget:gbp(P(S.budget)),variance:gbp(Math.abs(c.variance)),varLabel:c.variance<0?'Over budget':c.variance===0?'Exactly on budget':'Under budget',
-  deposit:c.depNull?'Unconfirmed':gbp(c.deposit),cash:gbp(c.cash)+(c.missing.length?'+':''),perGuest:gbp(c.perGuest),guests:S.guests.toLocaleString('en-GB'),
-  venue:gbp(c.venue)+(c.venueGap?'+':''),venueCash:gbp(c.venue+c.deposit)+(c.missing.length?'+':''),food:gbp(c.food),catering:gbp(c.catering),staff:gbp(P(S.items.staff))});
- for(const k in VEN){const x=calc(S,k),none=x.ls.every(l=>l.total==null);o['n-'+k]=vname(S,k);o['v-'+k]=none?'Add your figures':gbp(x.venue)+(x.venueGap?'+':'');o['d-'+k]=none?'Enter any venue you find':k==='marriott'&&x.missing.length?'Provisional, some costs unconfirmed':x.depNull?'Deposit not known yet':`plus ${gbp(x.deposit)} refundable deposit`}
- for(const k in CATS)o['c-'+k]=gbp(c.cat[k]);
- for(const l of c.ls){const q=S.venue+'.'+l.f;o['tq-'+q]=l.qty||'One-off';o['tt-'+q]=l.total==null?'Unconfirmed':gbp(l.total)}
- for(const i in ITEMS){o['tq-i.'+i]=i==='food'?S.guests+' guests':'One-off';o['tt-i.'+i]=gbp(i==='food'?c.food:P(S.items[i]))}
- for(const e of S.extras){o['tl-x.'+e.id]=e.name||'Unnamed expense';o['tq-x.'+e.id]='One-off';o['tt-x.'+e.id]=gbp(P(e.amt))}
- o[`tq-${S.venue}.deposit`]='Refundable';o[`tt-${S.venue}.deposit`]=c.depNull?'Unconfirmed':gbp(c.deposit);
- for(const e of $$('[data-o]'))if(o[e.dataset.o]!=null&&e.textContent!==o[e.dataset.o])e.textContent=o[e.dataset.o];
- for(const e of $$('[data-p]'))if(e!==document.activeElement)e.value=inVal(get(e.dataset.p));
- for(const e of $$('[data-s]')){const[a,b]=e.dataset.s.split('.'),nul=own(VF,a)&&(b==='deposit'?S.v[a].deposit==null:c.ls.find(l=>l.f===b)?.total==null);e.value=status(e.dataset.s,nul);e.disabled=!!nul}
+ const c=calc(),o={total:gbp(c.total),each:gbp(c.each),extras:gbp(c.extras),venue:gbp(c.venue),vlabel:'Venue: '+vname(),depEach:gbp(c.dep/S.siblings),otherCost:S.cost==null?'Any price':gbp(P(S.cost)),
+  head:S.food?`About ${gbp(P(S.food)/S.guests)} a guest`:'',left:c.left<0?`${gbp(-c.left)} over our ${gbp(P(BUDGET))} budget`:`${gbp(c.left)} left of our ${gbp(P(BUDGET))} budget`};
+ for(const e of $$('[data-o]'))e.textContent=o[e.dataset.o];
+ for(const e of $$('[data-p]'))if(e!==document.activeElement){e.value=show(get(e.dataset.p));if(e.id==='guests')e.closest('.two>div').querySelector('.err').textContent=''}
+ for(const e of $$('[name=venue]'))e.checked=e.value===S.venue;
  for(const e of $$('[name=preset]'))e.checked=e.value===S.preset;
- $('var').className='s '+(c.variance<0?'bad':'good');
- $('totLabel').textContent=c.missing.length?'Known total so far':'Total celebration cost';
- $('gaps').hidden=!c.missing.length;
- const simple=$('more').hidden;document.body.classList.toggle('own',S.preset==='custom');
- $('gaps').textContent=simple?(S.venue==='marriott'?'We don\'t know all of the Marriott\'s charges yet, so the real cost could be higher.':'Some venue costs are missing, so the real cost could be higher. Tap "Change individual costs" to add them.'):(S.venue==='marriott'?MNOTE+' ':'')+'Not in these figures yet: '+c.missing.join(', ').toLowerCase()+'.';
- $('preNote').textContent=S.preset==='custom'?`Customised. Started from ${S.base[0].toUpperCase()+S.base.slice(1)}, then changed by you.`:'Change any cost below and this becomes your own custom budget.';
- $('rates').innerHTML=[4,5,7.5,10,15,20,25,30].map(r=>`<button type="button" data-rate="${r}" aria-pressed="${S.items.food===r}"><b class="num">${gbp(P(r))} each</b><small class="num">${gbp(mul(S.guests,r))} in total</small></button>`).join('');
- // Simple list: only what has money against it
- $('basic').innerHTML=[['Venue',c.venue],['Food and drink',c.cat.catering],['Decorations',c.cat.decor],['Music and hosting',c.cat.ent],['Cake',P(S.items.cake)],['Photos and video',c.cat.photo],['Helpers, cleaning and transport',c.cat.staffing],['Other',c.cat.other-P(S.items.cake)],['Just-in-case money',c.cat.cont]]
-  .filter(([l,v])=>v||l==='Venue').map(([l,v])=>`<div class="row"><span>${l}</span><b class="num">${gbp(v)}${l==='Venue'&&c.venueGap?'+':''}</b></div>`).join('')
-  +`<div class="row sum"><span>Total</span><b class="num">${gbp(c.total)}${c.missing.length?'+':''}</b></div>`+(c.deposit?`<div class="row"><span>Venue deposit<small>On top, but we get it back afterwards</small></span><b class="num">${gbp(c.deposit)}</b></div>`:'');
- // Breakdown
- const open=$$('#chart details').filter(d=>d.open).map(d=>d.dataset.c),mx=Math.max(1,...Object.values(c.cat));
- const parts=k=>k==='venue'?c.ls.map(l=>[l.label,l.total]):Object.keys(ITEMS).filter(i=>ITEMS[i][1]===k).map(i=>[i==='food'?'Food':ITEMS[i][0],i==='food'?c.food:P(S.items[i])]).concat(k==='other'?S.extras.map(e=>[e.name||'Unnamed expense',P(e.amt)]):[]);
- $('chart').innerHTML=Object.keys(CATS).map(k=>`<details data-c="${k}"${open.includes(k)?' open':''}><summary><span>${CATS[k]}</span><span class="num">${gbp(c.cat[k])}, ${c.total?(c.cat[k]/c.total*100).toFixed(c.cat[k]&&c.cat[k]/c.total<.1?1:0):0}%</span><span class="track"><i style="width:${c.cat[k]/mx*100}%;background:${TINT[k]}"></i></span></summary><ul>${parts(k).map(([l,t])=>`<li><span>${esc(l)}</span><span class="num">${t==null?'Unconfirmed':gbp(t)}</span></li>`).join('')}</ul></details>`).join('');
- // Venue comparison
- const top=Math.max(A.total,B.total,P(S.budget),1)*1.12,bar=(n,x,col)=>`<div><div class="t"><span>${n}</span><span class="num">${gbp(x.total)}${x.missing.length?'+':''}</span></div><div class="bar"><span class="fill" style="width:${x.total/top*100}%;background:${col}"></span>${x.missing.length?'<span class="q"></span>':''}<span class="m" style="left:${P(S.budget)/top*100}%"></span></div>${x.missing.length?'<span class="un">Striped end: costs still unconfirmed</span>':''}</div>`;
- $('vs').innerHTML=bar('Garden of Lewisham',A,TINT.ent)+bar('Marriott Hotel',B,TINT.photo);
- const d=B.total-A.total,gap=[A.missing.length&&'Garden of Lewisham',B.missing.length&&'Marriott'].filter(Boolean).join(' and ');
- $('diff').innerHTML=(d?`On known costs, ${d>0?'the Marriott':'the Garden of Lewisham'} comes to <strong class="num">${gbp(Math.abs(d))}</strong> more, or <strong class="num">${gbp(Math.abs(d)/S.siblings)}</strong> more per sibling.`:'On known costs, both venues come to the same total.')+(gap?` ${gap} costs still to be confirmed could change this.`:'');
- const u='<span class="un">Unconfirmed</span>',vl=(x,fs)=>{const l=x.ls.filter(l=>fs.includes(l.f)),kn=l.filter(l=>l.total!=null);return!kn.length?u:gbp(kn.reduce((a,l)=>a+l.total,0))+(kn.length<l.length?'<br>'+u:'')};
- const ov=x=>gbp(Math.abs(x.variance))+(x.variance<0?' over':' under'),ent=c.cat.ent,oth=c.rest-P(S.items.drinks)-c.cat.decor-ent,pl=x=>x.missing.length?'+':'';
- $('cmp').innerHTML='<thead><tr><th>Cost</th><th>Garden of Lewisham</th><th>Marriott Hotel</th></tr></thead><tbody>'+[
-  ['Venue hire',vl(A,['rate']),vl(B,['hire'])],['Kitchen hire',vl(A,['krate']),vl(B,['kitchen'])],['Additional venue charges',vl(A,['late','extra']),vl(B,['late','extra'])],
-  ['Food',gbp(A.food),gbp(B.food)],['Drinks',...Array(2).fill(gbp(P(S.items.drinks)))],['Decorations',...Array(2).fill(gbp(c.cat.decor))],['Entertainment',...Array(2).fill(gbp(ent))],['Other expenditure',...Array(2).fill(gbp(oth))],
-  ['Total celebration cost',gbp(A.total)+pl(A),gbp(B.total)+pl(B),1],['Refundable deposits',A.depNull?u:gbp(A.deposit),B.depNull?u:gbp(B.deposit)],['Total cash required',gbp(A.cash)+pl(A),gbp(B.cash)+pl(B)],
-  ['Each sibling pays',gbp(A.each)+pl(A),gbp(B.each)+pl(B),1],['Against the budget',ov(A),ov(B)]].map(r=>`<tr${r[3]?' class="tot"':''}><th scope="row">${r[0]}</th><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`).join('')+'</tbody>';
- $('contrib').innerHTML='<thead><tr><th>Siblings contributing</th><th>Each pays</th><th>Each pays up front</th></tr></thead><tbody>'+[5,4,3,2,1].map(n=>`<tr${n===S.siblings?' class="on tot"':''}><th scope="row">${n}${n===S.siblings?' (selected)':''}</th><td class="num">${gbp(c.total/n)}</td><td class="num">${gbp(c.cash/n)}</td></tr>`).join('')+'</tbody>';
- $('wa').href='https://wa.me/?text='+encodeURIComponent(brief());
- $('shared').hidden=!shared;
- save();
+ for(const e of $$('[name=sib]'))e.checked=+e.value===S.siblings;
+ $('left').className=c.left<0?'bad':'good';$('own').hidden=S.venue!=='other';$('mnote').hidden=S.venue!=='marriott';$('dep').hidden=!c.dep;$('shared').hidden=!shared;
+ $('wa').href='https://wa.me/?text='+encodeURIComponent(message());
+ if(!shared)try{localStorage.setItem(KEY,JSON.stringify({...pack(S),mine:S.mine&&pack(S.mine)}))}catch{}
 }
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY)),s=unpack(o);if(s&&o.mine)s.mine=unpack(o.mine);return s}catch{return null}}
 
-/* ===== 5. Saving, links and sharing ===== */
+/* ===== Sharing ===== */
 const framed=(()=>{try{return self!==top||'claude'in window}catch{return true}})();
 const link=()=>(framed&&HOSTED_URL?HOSTED_URL:location.href.split('#')[0])+'#'+encode(S);
-function save(){
- if(shared){$('saved').textContent="You're viewing a shared budget, so nothing is being saved.";return}
- try{const o=pack(S);if(S.mine)o.mine={base:S.mine.base,i:S.mine.items,x:S.mine.extras.map(e=>[e.name,e.amt])};localStorage.setItem(KEY,JSON.stringify(o));$('saved').textContent='Your changes are saved on this device automatically.'}
- catch{$('saved').textContent="This browser won't save your changes. Copy your budget link to keep them."}
+function message(){
+ const c=calc(),l=[...Object.entries(MAIN).map(([k,n])=>[n,S[k]]),...S.more.map(e=>[e.name.trim()||'Other',e.amt])].filter(e=>e[1]).map(([n,a])=>`${n}: ${gbp(P(a))}`);
+ return`*Mum's 70th: my budget*\n${S.guests} guests, ${S.siblings} of us paying\n\nVenue (${vname()}): ${gbp(c.venue)}\n${l.length?l.join('\n')+'\n':''}\n*Final total: ${gbp(c.total)}*\n*Each of us pays: ${gbp(c.each)}*\n${c.dep?`Plus a ${gbp(c.dep)} deposit we get back\n`:''}${S.venue==='marriott'?'Some Marriott charges are not known yet\n':''}\nSee it or change it: ${link()}`;
 }
-function load(){try{return unpack(JSON.parse(localStorage.getItem(KEY)))}catch{return null}}
-function facts(){
- const c=calc(S),m=c.missing.length;
- return[['Venue',vname()],['Guests',S.guests],['Siblings contributing',S.siblings],['Family budget',gbp(P(S.budget))],['Venue cost',gbp(c.venue)],['Food',gbp(c.food)],['Other costs',gbp(c.rest)],
- [m?'Known total so far':'Total celebration cost',gbp(c.total)],['Refundable deposits',c.depNull?'Unconfirmed':gbp(c.deposit)],['Total cash required',gbp(c.cash)],['Each sibling pays',gbp(c.each)],['Each pays up front (with deposits)',gbp(c.eachCash)],[c.variance<0?'Over budget by':'Under budget by',gbp(Math.abs(c.variance))]]
- .concat(m?[['Still unconfirmed, not included',c.missing.join(', ')]]:[]);
-}
-const summary=()=>"*Mum's 70th Birthday: my budget*\n\n"+facts().map(([a,b])=>/^(Known total|Total celeb|Each sibling)/.test(a)?`*${a}: ${b}*`:`${a}: ${b}`).join('\n')+'\n\nOpen this budget: '+link();
-// Short message for WhatsApp. The full version is under Copy Budget Summary.
-const brief=()=>{const c=calc(S),m=c.missing.length;return`*Mum's 70th: my budget*\n\n${vname()}, ${S.guests} guests\n*Total: ${gbp(c.total)}*\n*Each of us pays: ${gbp(c.each)}* (${S.siblings} paying)\n`+(c.deposit?`Plus a ${gbp(c.deposit)} deposit we get back\n`:'')+(m?'Some venue costs are not known yet\n':'')+`\nSee it or change it: ${link()}`};
-async function copy(t,msg){
- $('manual').hidden=true;
- try{await navigator.clipboard.writeText(t);toast(msg)}
- catch{const m=$('manual');m.value=t;m.hidden=false;m.focus();m.select();let ok=false;try{ok=document.execCommand('copy')}catch{}toast(ok?msg:'Press and hold the text to copy it.')}
-}
-let tt;
-function toast(msg,undo){undoTo=undo||null;$('toast').firstElementChild.textContent=msg;$('toast').lastElementChild.hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?9000:3500)}
-const dropHash=()=>{try{history.replaceState(null,'',location.href.split('#')[0])}catch{location.hash=''}};
-function view(s){S=s;shared=true;build();scrollTo(0,0)}
+function toast(m,u){undo=u||null;$('toast').firstElementChild.textContent=m;$('toast').lastElementChild.hidden=!u;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,7000)}
+const drop=()=>{try{history.replaceState(null,'',location.href.split('#')[0])}catch{}};
 
-/* ===== 6. Events ===== */
+/* ===== Events ===== */
 function parse(raw,p){
- const t=raw.replace(/[£,\s]/g,''),last=p.split('.').pop();
- if(p==='guests')return/^\d+$/.test(t)&&+t>=1&&+t<=5000?{n:+t}:{e:'Enter a whole number from 1 to 5,000.'};
- if(t==='')return p.startsWith('v.')?{n:null}:p==='budget'?{e:'Enter a budget of £0 or more.'}:{n:0};
- if(/^[-−]/.test(t))return{e:"This can't be negative."};
- if(!/^(\d+\.?\d*|\.\d+)$/.test(t))return{e:'Enter a number, such as 250 or 7.50.'};
- if(isHours(last))return+t<=100?{n:r2(+t)}:{e:'Enter 100 hours or fewer.'};
+ const t=raw.replace(/[£,\s]/g,'');
+ if(p==='guests')return/^\d+$/.test(t)&&+t>=1&&+t<=5000?{n:+t}:{e:'Enter a number from 1 to 5,000.'};
+ if(t==='')return{n:null};
+ if(!/^(\d+\.?\d*|\.\d+)$/.test(t))return{e:'Enter an amount, such as 250.'};
  return+t<=MAX?{n:r2(+t)}:{e:'Enter £1,000,000 or less.'};
 }
-const customised=()=>{S.preset='custom'};
+function guests(n){S.guests=n;if(S.preset!=='own'){const d=PRESETS[S.preset];S.food=r2(d.perGuest*n+d.fixed)}}
 document.addEventListener('input',e=>{
  const t=e.target,p=t.dataset.p;
- if(p){
-  const r=parse(t.value,p),er=(t.closest('.row,.big,td')||t.parentNode).querySelector('.err');
-  t.setAttribute('aria-invalid',!!r.e);if(er)er.textContent=r.e||'';
-  if(r.e)return;
-  if(get(p)!==r.n){set(p,r.n);if(/^(items|x)\./.test(p))customised()}
-  sync();
- }else if(t.dataset.n){S.extras.find(x=>x.id===t.dataset.n).name=t.value;sync()}
- else if(t.id==='vn'){S.name=t.value;sync()}
+ if(p){const r=parse(t.value,p),er=t.closest('.row,.two>div').querySelector('.err');t.setAttribute('aria-invalid',!!r.e);er.textContent=r.e||'';if(r.e)return;
+  if(p==='guests')guests(r.n);else if(get(p)!==r.n){set(p,r.n);if(p!=='cost')S.preset='own'}sync()}
+ else if(t.dataset.n){S.more.find(x=>x.id===t.dataset.n).name=t.value;S.preset='own';sync()}
+ else if(t.id==='vname'){S.name=t.value;sync()}
 });
-document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.p&&t.isConnected){t.value=inVal(get(t.dataset.p));t.setAttribute('aria-invalid','false')}});
-document.addEventListener('focusin',e=>{if(e.target.dataset?.p)setTimeout(()=>{try{e.target.select()}catch{}},0)});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.p)e.target.blur()});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.p&&t.isConnected){t.value=show(get(t.dataset.p));t.setAttribute('aria-invalid','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=radio])'))e.target.blur()});
 document.addEventListener('change',e=>{
  const t=e.target;
- if(t.name==='venue'){S.venue=t.value;build();document.querySelector('[name=venue]:checked').focus({preventScroll:true})}
+ if(t.name==='venue'){S.venue=t.value;sync()}
  else if(t.name==='sib'){S.siblings=+t.value;sync()}
- else if(t.dataset.s){S.status[t.dataset.s]=t.value;sync()}
  else if(t.name==='preset'){
-  const before=clone(S),v=t.value;
-  if(S.preset==='custom'&&v!=='custom')S.mine={base:S.base,items:{...S.items},extras:clone(S.extras)};
-  if(v==='custom'){if(S.mine&&S.preset!=='custom'){S.base=S.mine.base;S.items={...S.mine.items};S.extras=clone(S.mine.extras)}}
-  else{S.base=v;S.items=preset(v);S.extras=[]}
-  S.preset=v;build();document.querySelector('[name=preset]:checked').focus({preventScroll:true});
-  if(before.preset==='custom'&&v!=='custom')toast('Your own figures are kept under Custom.',before);
+  if(S.preset==='own'){const{mine,...rest}=S;S.mine=clone(rest)}
+  if(t.value==='own'){const m=S.mine||fresh();S.food=m.food;S.decor=m.decor;S.music=m.music;S.more=m.more.map(x=>line(x.name,x.amt));S.preset='own'}
+  else fill(S,t.value);
+  build();
  }
 });
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.step){S.guests=Math.min(5000,Math.max(1,S.guests+ +d.step));sync()}
- else if(d.rate){if(S.items.food!==+d.rate){S.items.food=+d.rate;customised()}sync();document.querySelector(`[data-rate="${d.rate}"]`).focus({preventScroll:true})}
- else if(d.del){const before=clone(S);S.extras=S.extras.filter(x=>x.id!==d.del);delete S.status['x.'+d.del];customised();build();toast('Expense removed.',before)}
+ const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.step){guests(Math.min(5000,Math.max(1,S.guests+ +d.step)));sync()}
+ else if(d.del){const b=clone(S);S.more=S.more.filter(x=>x.id!==d.del);S.preset='own';build();toast('Removed.',b)}
 });
-$('addx').onclick=()=>{if(S.extras.length>=40)return toast('You can add up to 40 expenses.');const id='x'+ ++seq;S.extras.push({id,name:'',amt:0});customised();build();document.querySelector('#cats [data-c=other]').open=true;$('n-'+id).focus()};
-$('toast').lastElementChild.onclick=()=>{if(undoTo){S=undoTo;build()}$('toast').hidden=true};
-$('adopt').onclick=()=>{shared=false;dropHash();build();toast('This is now your budget.')};
-$('leave').onclick=()=>{shared=false;dropHash();S=load()||fresh();build();scrollTo(0,0)};
-$('reset').onclick=()=>{const b=clone(S);S=fresh();build();toast('Back to the default budget.',b)};
-$('clear').onclick=()=>{const b=clone(S);S=fresh();build();try{localStorage.removeItem(KEY)}catch{}$('saved').textContent='Saved settings cleared from this device.';toast('Saved settings cleared.',b)};
-$('copy').onclick=()=>copy(summary(),'Budget summary copied.');
-$('copyl').onclick=()=>copy(link(),'Budget link copied.');
-$('wa').onclick=e=>{ // Phone share sheet where the browser has one, otherwise the WhatsApp link
+$('add').onclick=()=>{if(S.more.length>=30)return toast('You can add up to 30.');const l=line('',null);S.more.push(l);S.preset='own';build();$('n-'+l.id).focus()};
+$('reset').onclick=()=>{const b=clone(S);S=fresh();build();scrollTo(0,0);toast('Cleared.',b)};
+$('toast').lastElementChild.onclick=()=>{if(undo){S=undo;build()}$('toast').hidden=true};
+$('adopt').onclick=()=>{shared=false;drop();build()};
+$('leave').onclick=()=>{shared=false;drop();S=load()||fresh();build()};
+$('wa').onclick=e=>{ // Phone share sheet where there is one, otherwise the WhatsApp link
  if(framed||!navigator.share||!matchMedia('(pointer:coarse)').matches)return;
- e.preventDefault();navigator.share({text:brief()}).catch(x=>{if(x.name!=='AbortError')location.href=$('wa').href});
+ e.preventDefault();navigator.share({text:message()}).catch(x=>{if(x.name!=='AbortError')location.href=$('wa').href});
 };
-$('moreBtn').onclick=()=>{const h=$('more').hidden;$('more').hidden=!h;document.body.classList.toggle('simple',!h);$('moreBtn').textContent=h?'Hide individual costs':'Change individual costs';$('moreBtn').setAttribute('aria-expanded',h);sync()};
-if(framed)$('print').hidden=true;
-$('print').onclick=()=>print();
-addEventListener('beforeprint',()=>{const c=calc(S),tr=a=>'<table>'+a.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${esc(v)}</td></tr>`).join('')+'</table>';
- $('paper').innerHTML="<h1>Mum's 70th Birthday</h1><p>Family budget summary</p>"+tr(facts())+'<h3>All costs</h3>'+tr([...c.ls.map(l=>[l.label,l.total==null?'Unconfirmed':gbp(l.total)]),...Object.keys(ITEMS).map(i=>[i==='food'?`Food (${S.guests} guests at ${gbp(P(S.items.food))})`:ITEMS[i][0],gbp(i==='food'?c.food:P(S.items[i]))]),...S.extras.map(x=>[x.name||'Unnamed expense',gbp(P(x.amt))])])});
-$('openf').onsubmit=e=>{e.preventDefault();const s=decode($('paste').value);if(s){$('paste').value='';view(s)}else toast("That doesn't look like a budget link.")};
-addEventListener('hashchange',()=>{const s=decode(location.hash);if(s)view(s)});
+addEventListener('hashchange',()=>{const s=decode(location.hash);if(s){S=s;shared=true;build();scrollTo(0,0)}});
 
-/* ===== 7. Start ===== */
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({s:{...pack(S)},shared}));
-function start(d){
- const link=decode(location.hash);
- if(d&&d.shared&&d.s){S=unpack(d.s)||fresh();shared=true}
- else if(link){S=link;shared=true}
- else S=load()||fresh();
- build();
- if(!link&&/^#b-/.test(location.hash))toast("That budget link is incomplete, so here's your own budget.");
-}
+/* ===== Start ===== */
+$('sibs').innerHTML=[1,2,3,4,5].map(n=>`<label><input type="radio" name="sib" value="${n}" aria-label="${n} paying">${n}</label>`).join('');
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({s:pack(S),shared}));
+function start(d){const l=decode(location.hash);shared=!!(d?.shared||l);S=d?.shared&&unpack(d.s)||l||load()||fresh();build()}
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
